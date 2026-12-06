@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { api, Expense, PURPOSE_LABEL, STATUS_LABEL, yuan, useRefresh } from '../api'
 import { Badge, Card, ErrorLine, Table } from '../components/ui'
+import { CorporateReviewerPanel } from './CorporatePage'
 
 export default function ReviewerPage() {
   const { tick, refresh } = useRefresh()
@@ -16,6 +17,7 @@ export default function ReviewerPage() {
 
   return (
     <div className="page-grid">
+      <CorporateReviewerPanel />
       <Card title={`待我审核（${pending.length}）· 审核人与申请人必须分离；批准金额独立，批准≠已付`}>
         {pending.map((e) => <ReviewRow key={e.id} expense={e} onDone={refresh} />)}
         {pending.length === 0 && <p className="empty">暂无待审支出</p>}

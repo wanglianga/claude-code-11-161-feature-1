@@ -8,16 +8,17 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from .database import Base, engine, get_db
+from .database import Base, engine, get_db, ensure_schema_upgrades
 from .deps import current_user
 from .models import AuditLog, User
-from .routers import auth, bank, donors, expenses, finance
+from .routers import auth, bank, corporate, donors, enterprise, expenses, finance
 from .seed import ensure_seeded, reset_database
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     Base.metadata.create_all(engine)
+    ensure_schema_upgrades()
     db = next(get_db())
     try:
         ensure_seeded(db)
@@ -45,6 +46,8 @@ app.include_router(donors.router)
 app.include_router(expenses.router)
 app.include_router(finance.router)
 app.include_router(bank.router)
+app.include_router(corporate.router)
+app.include_router(enterprise.router)
 
 
 @app.get("/api/health")

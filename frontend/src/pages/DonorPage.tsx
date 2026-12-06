@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { api, PURPOSES, PURPOSE_LABEL, yuan, useRefresh } from '../api'
 import { Badge, Card, ErrorLine, Field, Table } from '../components/ui'
+import { CorporateDonorPanel } from './CorporatePage'
 
 interface DonorView {
   me: { id: number; display_name: string }
@@ -39,6 +40,7 @@ export default function DonorPage() {
 
   return (
     <div className="page-grid">
+      <CorporateDonorPanel />
       <CommitmentForm projects={projects} onDone={refresh} />
       <ArrivalForm onDone={refresh} />
       <Card title="我的到账（承诺≠到账，核实后才形成余额）">

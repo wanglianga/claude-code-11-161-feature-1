@@ -4,13 +4,15 @@ import {
   PURPOSE_LABEL, STATUS_LABEL, yuan, useRefresh,
 } from '../api'
 import { Badge, Card, ErrorLine, Field, Table } from '../components/ui'
+import { CorporateFinanceTab } from './CorporatePage'
 
 export default function FinancePage({ adminMode = false }: { adminMode?: boolean }) {
   const { tick, refresh } = useRefresh()
   const [tab, setTab] = useState('verify')
   const tabs = [
     ['verify', '到账核实'], ['funds', '基金与承接'], ['pay', '付款与查询'],
-    ['refund', '真实退回'], ['conservation', '守恒与结项'], ...(adminMode ? [['audit', '审计日志']] : []),
+    ['refund', '真实退回'], ['conservation', '守恒与结项'],
+    ['corp', '企业配捐实到'], ...(adminMode ? [['audit', '审计日志']] : []),
   ] as const
 
   return (
@@ -25,6 +27,7 @@ export default function FinancePage({ adminMode = false }: { adminMode?: boolean
       {tab === 'pay' && <PayTab tick={tick} refresh={refresh} />}
       {tab === 'refund' && <RefundTab tick={tick} refresh={refresh} />}
       {tab === 'conservation' && <ConservationTab tick={tick} refresh={refresh} />}
+      {tab === 'corp' && <CorporateFinanceTab tick={tick} refresh={refresh} />}
       {tab === 'audit' && <AuditTab tick={tick} />}
     </div>
   )

@@ -3,13 +3,15 @@ import React from 'react'
 
 export type Role =
   | 'donor' | 'project_owner' | 'reviewer' | 'finance' | 'bank_operator' | 'admin'
+  | 'enterprise_hr' | 'enterprise_finance'
 
 export interface User { id: number; username: string; display_name: string; role: Role }
 export interface Fund {
-  id: number; donor_id: number; project_id: number; arrival_notice_id: number
+  id: number; donor_id: number | null; project_id: number; arrival_notice_id: number | null
   currency: string; purpose_codes: string[]; valid_from: string; valid_to: string
   original_amount_cents: number; usable_cents: number; frozen_cents: number
   reserved_cents: number; paid_cents: number; refunded_cents: number; frozen_reason: string
+  fund_kind?: string; corp_activity_id?: number | null
 }
 export interface Expense {
   id: number; project_id: number; applicant_id: number; reviewer_id: number | null
@@ -98,6 +100,21 @@ export const STATUS_LABEL: Record<string, string> = {
   reserved: '已占用', released: '已释放',
   pending: '待核实', verified: '已核实',
   active: '进行中', terminating: '结项待办', terminated: '已终止',
+  // 企业配捐状态（活动 closed 的中文在页面按“已截止”单独渲染，避免与支出 closed=已关闭冲突）
+  open: '进行中',
+  granted: '已授权', withdrawn: '已撤回',
+  requested: '待回复', replied_qualified: '断言合格', replied_not: '断言不合格',
+  qualified: '合格', not_qualified: '不合格', none: '未核验',
+  effective: '有效获配', fully_revoked: '已全额核减',
+  committed: '已承诺', handled: '自动处置完成', recovered: '追回结清',
+  pending_recovery: '待人工追回',
+}
+
+export const CORP_QUAL_LABEL: Record<string, string> = {
+  none: '未核验（待同意/计入）', pending: '待资格核实', qualified: '资格合格',
+  not_qualified: '资格不合格', withdrawn: '同意已撤回·不采用',
+  requested: '已发企业·待回复', unknown: '企业未知·保待核',
+  replied_qualified: '企业断言合格', replied_not: '企业断言不合格',
 }
 
 export function useRefresh() {

@@ -61,6 +61,8 @@ def _verify_notice(db: Session, notice: ArrivalNotice, actor: User) -> Fund | No
             "fund_created": True,
         })
         db.flush()
+        # 企业配捐：到账核实只负责形成个人原捐基金；是否计入某个企业配捐活动由捐方
+        # 在 /api/corp/donor/intake 凭明示同意显式归属（一笔原捐不自动均分/挂载到所有活动）。
         return fund
     write_log(db, actor.id, "arrival_reject", {
         "external_ref": notice.external_ref, "reason": notice.reject_reason})

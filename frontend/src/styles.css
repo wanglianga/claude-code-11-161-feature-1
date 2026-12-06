@@ -144,3 +144,33 @@ td.empty, .empty { color: var(--muted); text-align: center; padding: 18px; }
 .share-edit { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 10px 0; }
 .share-edit label { display: flex; align-items: center; gap: 6px; }
 code { font-size: 11px; color: var(--info); word-break: break-all; }
+
+/* ============================================================ 企业员工配捐 */
+.corp-consent {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  border: 1px dashed var(--line); border-radius: 10px; padding: 12px; margin-top: 12px;
+  background: #fafbfc;
+}
+.corp-consent .muted-text { flex-basis: 100%; line-height: 1.6; }
+.corp-intake { margin-top: 12px; align-items: flex-end; }
+.corp-intake .field { flex: 1; min-width: 260px; }
+.corp-json {
+  background: #f6f8fa; border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 10px; font-size: 11px; line-height: 1.5; max-height: 260px; overflow: auto;
+  margin: 6px 0 0; white-space: pre-wrap; word-break: break-all;
+}
+.corp-json-input {
+  width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 10px;
+}
+.corp-chain { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 10px 0; font-size: 13px; }
+.corp-chain span { background: #eef0f3; border-radius: 8px; padding: 6px 10px; }
+.corp-script { margin-top: 12px; }
+.corp-steps { margin: 10px 0 0; padding-left: 22px; max-height: 560px; overflow: auto; }
+.corp-steps li { margin-bottom: 14px; }
+.corp-steps pre {
+  background: #f6f8fa; border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 10px; font-size: 11px; line-height: 1.5; margin: 6px 0 0;
+  max-height: 220px; overflow: auto; white-space: pre-wrap; word-break: break-all;
+}
+.pill { white-space: nowrap; }

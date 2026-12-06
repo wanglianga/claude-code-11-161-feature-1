@@ -77,9 +77,9 @@ class ArrivalOut(BaseModel):
 
 class FundOut(BaseModel):
     id: int
-    donor_id: int
+    donor_id: int | None = None
     project_id: int
-    arrival_notice_id: int
+    arrival_notice_id: int | None = None
     currency: str
     purpose_codes: list[str]
     valid_from: dt.date
@@ -90,7 +90,9 @@ class FundOut(BaseModel):
     reserved_cents: int
     paid_cents: int
     refunded_cents: int
-    frozen_reason: str
+    frozen_reason: str = ""
+    fund_kind: str = "donation"
+    corp_activity_id: int | None = None
 
 
 class PurposeCorrectionIn(BaseModel):
